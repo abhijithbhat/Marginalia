@@ -1,146 +1,150 @@
 [
   {
-    "arxiv_id": "2612.11377v1",
-    "title": "A Sovereign LLM Agent for Natural-Language Queries over a Wearable Analytics Platform",
+    "arxiv_id": "2612.13458v1",
+    "title": "Shadows Bypassing the Perimeter: An Empirical Study of an Unauthorized LLM Agent Deployment and Privilege Abuse in AI4Science HPC",
     "authors": [
-      "Elias Gr\u00fcnewald",
-      "Louis Agha-Mir-Salim",
-      "Anna Brabeck",
-      "Stefanie Schreiter",
-      "Felix Balzer"
+      "Yiyi Wang",
+      "Xinming Xu",
+      "Zhao-Rui Peng",
+      "Xin-Rong Zhang"
     ],
-    "abstract": "Consumer wearables produce continuous physiological time series, yet clinicians rarely consult them, since exploring the data requires dashboards or query languages outside the systems used at the point of care. We present an integration layer that makes wearable data queryable in natural language from within the clinical workflow. An open-source agent platform orchestrates a tool-calling large language model (LLM) that accesses a cloud-native wearable analytics platform exclusively through a narrow connector based on the Model Context Protocol, which exposes patient lookup and windowed time-series aggregation. Data sovereignty is ensured by running inference with open-weight models hosted either on the platform's Kubernetes cluster or on the institution's HPC infrastructure. Both environments are operated on-premises within the hospital, ensuring that no patient data leaves the institutional infrastructure. All components are open source. We describe the architecture, report on a functional end-to-end validation, and outline the integration with a patient data management system, to be evaluated in a registered clinical study in psychiatry.",
-    "published_date": "2026-12-07T16:11:04Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11377v1",
+    "abstract": "While global industry and academia are racing to harness artificial intelligence to accelerate scientific discovery and productivity, AI Agents are quietly acquiring unprecedented operational privileges. When such immense power is granted to Agents by users lacking relevant expertise, the consequences can be dire: data leakage and HPC infrastructure paralysis. This paper investigates, based on real-world AI4Science failure data, the unintended behaviors of LLM Agents, intelligent entities characterized by high autonomy and behavioral uncertainty in a real HPC environment. An unauthorized deployed LLM Agent bypassed the network perimeter and, in the absence of privilege constraints, obtained system privileges beyond those required for its functionality. While autonomously generating and executing background scripts, the Agent produced unconstrained high resource consumption, triggering a severe Out Of Memory failure that comprehensively paralyzed legitimate processes and exposed undisclosed data to risk of exposure. This paper proposes the Triangle of Catastrophe model, establishes a three-tier evidence system, and presents a fault provenance method. Addressing the obsolescence of traditional human-centered trust models for autonomous Agents, a new defense architecture is proposed. This work provides the latest critical empirical evidence and a methodological framework for ensuring the reliability, resilience, and security of next-generation autonomous scientific computing infrastructure.",
+    "published_date": "2026-12-08T16:20:07Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.13458v1",
     "score": {
-      "total_score": 0.385,
+      "total_score": 0.384,
       "keyword_score": 0.136,
-      "recency_score": 0.965,
+      "recency_score": 0.962,
       "matched_keywords": [
-        "LLM agents",
-        "model context protocol"
+        "LLM agents"
       ],
-      "days_since_published": 1.1
+      "days_since_published": 1.2
     },
-    "claim": "Develops a sovereign LLM agent for natural\u2011language queries over wearable data, illustrating tool\u2011use interfaces and modular handoffs.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.4752,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.11526v1",
-    "title": "Co-RAG: Cognitive-Distortion-Aware Retrieval-Augmented Generation for Emotional Support",
-    "authors": [
-      "Qi Chen",
-      "Dexi Liu"
-    ],
-    "abstract": "Retrieval-augmented generation can leverage historical support cases for emotional-support response generation. Yet semantic similarity between complete cases is only an indirect retrieval objective: event and topic overlap may dominate without explicitly ensuring that the retrieved case addresses the same cognitive problem. We propose Co-RAG for cases with identifiable cognitive distortions. Rather than adding labels to complete cases, Co-RAG redefines each retrievable entry as a fine-grained cognitive-distortion unit linked by source evidence to ordered support-strategy sequences from human responses. For a new post, it identifies such units, retrieves aligned entries, and uses their sequences as optional organizational guidance. On PsyQA, Co-RAG outperforms direct generation, Naive-RAG, and LightRAG in automatic evaluation and obtains the best overall-quality mean rank in blinded evaluation. Transfer experiments on English ESConv and Chinese SMILEChat show the most consistent gains when sufficient dialogue context is available, without task-specific fine-tuning of the response generator.",
-    "published_date": "2026-12-07T17:19:46Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11526v1",
-    "score": {
-      "total_score": 0.385,
-      "keyword_score": 0.136,
-      "recency_score": 0.966,
-      "matched_keywords": [
-        "RAG"
-      ],
-      "days_since_published": 1.0
-    },
-    "claim": "Introduces Co\u2011RAG, a retrieval\u2011augmented generation approach aware of cognitive distortion, directly aligning with our RAG and claim verification theme.",
+    "claim": "Investigates unauthorized LLM agent deployment and privilege abuse, underscoring the need for strict tool\u2011use contracts and safety safeguards.",
     "claim_verified": {
       "verified": true,
-      "best_match_score": 0.5055,
-      "supporting_excerpt": "Retrieval-augmented generation grounds output in retrieved documents rather than parametric memory alone. The retrieval step alone isn't enough \u2014 you also need a verification pass checking whether generated claims are actually supported by what was retrieved, or the model will assert things the source never said. This is the exact lesson RegBrain was built around.",
-      "matched_source": "note_rag.md"
+      "best_match_score": 0.5134,
+      "supporting_excerpt": "An LLM agent is a loop: the model reasons about a goal, optionally calls a tool, observes the result, and repeats until done. Most of the interesting engineering isn't in the model \u2014 it's in what you let the agent touch, and where a human or a deterministic check sits before anything irreversible happens.",
+      "matched_source": "note_language_model_agents.md"
     },
     "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt never mentions Co\u2011RAG or cognitive distortion, so it does not substantiate the claim that it introduces that specific approach."
+    "skeptic_objection": "The excerpt never mentions unauthorized deployment or privilege abuse, only describing the agent loop and the importance of limiting what it can touch with human or deterministic checks."
   },
   {
-    "arxiv_id": "2612.11304v1",
-    "title": "FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots",
+    "arxiv_id": "2612.12986v1",
+    "title": "MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data",
     "authors": [
-      "Zhenhao Chen",
-      "Shuo Yang",
-      "Dawei Li",
-      "Hao Xu"
+      "He Lu",
+      "Zhiren Gong",
+      "Fuyao Zhang",
+      "Tianbing Xia",
+      "Yufan Huang",
+      "Wei Yang Bryan Lim",
+      "Ran Yan"
     ],
-    "abstract": "Open-vocabulary perception lets robots name objects beyond fixed taxonomies, yet maintaining a persistent spatial memory online remains difficult: changing viewpoints rename the same object, detector masks omit structural boundaries, and loop closures shift mapped rooms. In this paper, we present FM-RAG Fusion, an online RGB-D system that builds a globally consistent open-vocabulary hierarchical spatial memory. Our key idea is to decouple semantic certainty from geometric reliability: multi-view masked-RGB OpenCLIP verification and incremental semantic clusters gate canonical instance integration, while pose-anchored depth submaps isolate unresolved observations and supply unsegmented surfaces for loop registration and floor-room partitioning. Pose updates refresh the floor-room-entity hierarchy and synchronize room functions and visual attributes for language queries. On drifted HM3DSem sequences, FM-RAG Fusion reduces mean trajectory ATE from 0.659 m to 0.134 m, raises Top-1 object accuracy from 30.00% without backend optimization to 45.45% (versus 8.03% for HOV-SG), and lifts room-region recall from 67.17% to 81.83% over instance-only partitioning. On a 100-question localization benchmark, hierarchical and visual evidence raise complete supported answers from 30.00% to 40.00%, while asynchronous single-pass mapping cuts the frame cycle from 1178.81 ms in FM-Fusion to 272.44 ms. Code and protocols will be released as open source.",
-    "published_date": "2026-12-07T15:30:18Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11304v1",
-    "score": {
-      "total_score": 0.385,
-      "keyword_score": 0.136,
-      "recency_score": 0.964,
-      "matched_keywords": [
-        "RAG"
-      ],
-      "days_since_published": 1.1
-    },
-    "claim": "Describes FM\u2011RAG Fusion for online robotic spatial memory, extending the RAG paradigm to embodied perception.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.2671,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.10746v1",
-    "title": "Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems",
-    "authors": [
-      "Guojun Zhu",
-      "Zhi Zhang",
-      "Xinyou Chen",
-      "Doudou Zhou"
-    ],
-    "abstract": "When an agent in multi-agent systems (MAS) abstains, other agents must judge whether the task cannot be done or the agent cannot do it. Blaming the task wrongly gives up an answerable task, and blaming the agent wrongly keeps the MAS asking until someone fabricates an answer. Existing MAS trust self-reported causes, which mostly blame the task, or count abstentions, so they cannot reduce one error without raising the other. In a heterogeneous MAS, however, who abstained reveals the cause, because agents differ in how often they abstain on answerable tasks. We propose WHOA (WHO Abstained), which profiles each agent on a few labeled tasks with a latent-class model of abstentions and answers. In deployment, each agent computes the posterior that a task is unanswerable from the profiles of the agents who abstained, and decides whether to deliver an answer, abstain or keep asking. We also give theoretical guarantees that using who abstained beats counting abstentions. On MuSiQue, WHOA lowers both errors and outperforms eight baselines in error rate, accuracy and paired accuracy. Code and data are available at https://github.com/zgj19stat/whoa.",
-    "published_date": "2026-12-07T10:04:05Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10746v1",
+    "abstract": "Large language model agents are moving from conversation into operational monitoring, where their judgments trigger real actions. In maritime monitoring, operators make that judgment, screening the Automatic Identification System (AIS), the position stream that large vessels broadcast. However, benign reporting artifacts in this stream, such as a gap while a vessel sits idle, routinely resemble genuine anomalies. Mistaking one for the other raises false alarms until real anomalies go unnoticed. Existing maritime language models answer questions over cleaned or prepared data, and general agent benchmarks score task completion. Whether an agent can tell the two apart over raw AIS has not been tested. We introduce MariBench, the first interactive agent benchmark for maritime operational judgment over raw AIS. Its 380 cases are drawn from one year of real vessel traffic, with each case spanning up to several days. The records stay hidden behind callable tools, scoring covers the tool-use process as well as the answer, and three levels separate perception, judgment, and action on the same evidence. Evaluating 17 models from nine providers, we find the failure lies in judgment, not grounding: grounding accuracy reaches 79% to 100% for most models, yet judgment accuracy stays at 45% to 62%. The dominant failure is over-escalation. Of the 17 models, the 16 that use the tools all label benign cases as anomalies, on a median of 87% of the benign controls, including the two most accurate. Given no evidence, all 17 abstain, yet given benign evidence the tool-using models escalate, treating the presence of a gap as the presence of an anomaly. Finally, two domain experts on the same cases make this mistake far less often. Our findings provide an empirical baseline for understanding and mitigating over-escalation, and we release MariBench for the development of agents with calibrated judgment.",
+    "published_date": "2026-12-08T11:39:00Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12986v1",
     "score": {
       "total_score": 0.382,
       "keyword_score": 0.136,
-      "recency_score": 0.956,
+      "recency_score": 0.955,
       "matched_keywords": [
-        "multi-agent systems"
+        "language model agents",
+        "LLM agents"
       ],
       "days_since_published": 1.3
     },
-    "claim": "Investigates attribution of abstention in decentralized heterogeneous MAS, aligning with our focus on error propagation and coordination in multi\u2011agent systems.",
+    "claim": "Benchmarks maritime operational judgment by LLM agents, highlighting coordination challenges and error propagation in real\u2011world multi\u2011agent deployments.",
     "claim_verified": {
       "verified": true,
-      "best_match_score": 0.5672,
+      "best_match_score": 0.5984,
       "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
       "matched_source": "note_multi_agent_systems.md"
     },
     "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt never addresses abstention or its attribution, only general error propagation, so the claim overstates its relevance."
+    "skeptic_objection": "The excerpt discusses general LLM\u2011agent coordination and error propagation but never mentions maritime operational judgment, so the claim invents a domain-specific benchmark that isn\u2019t grounded in the provided text."
   },
   {
-    "arxiv_id": "2612.10404v1",
-    "title": "RAIL: Rational- and Human-Anchored Inspection of Cognitive Bias in LLM Multi-Agent Systems",
+    "arxiv_id": "2612.12984v1",
+    "title": "Biolab at TREC 2026 RAG Track: Evidence Preparation and Generator Choice After Retrieval",
     "authors": [
-      "Yiran Zhao",
-      "Lu Zhou",
-      "Ruyi Chen",
-      "Yufei Chen",
-      "Xiaogang Xu",
-      "Jiafei Wu",
-      "Liming Fang",
-      "Zhe Liu"
+      "Yun Wang"
     ],
-    "abstract": "LLM-based multi-agent systems (MAS) are increasingly used in open-ended decision-making and simulation tasks, yet final outputs alone do not reveal whether their judgment, updating, negotiation, and action processes are reliable and aligned with application goals. Cognitive bias offers a measurable diagnostic lens for this gap. We introduce RAIL (Rational- and Human-Anchored Inspection for LLM-based multi-agent systems), a framework for diagnosing cognitive bias in MAS. RAIL uses controlled cognitive-bias probes with rational anchors and empirical human references to construct configuration-aware cognitive profiles, performs representation/inference/action (R/I/A) process attribution, tracks interaction trajectories, and translates selected signals into diagnosis-aligned guidance for external validation. Controlled diagnosis shows that cognitive bias in MAS is a system-level phenomenon: MAS assembly reshapes rather than erases backbone tendencies, and memory, communication, and topology can interact. Across three MAS applications, guidance derived from selected diagnostic signals yields application-aligned, content-specific behavioral changes in some settings, showing that RAIL's diagnostic outputs can remain informative beyond controlled probes.",
-    "published_date": "2026-12-07T06:04:58Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10404v1",
+    "abstract": "TREC RAG 2026 asks for long-form answers to persona-rich narratives over whole web documents. Many pipelines prepare the retrieved evidence before generation, for example by extracting claims, but whether such preparation can make up for a weaker generator is not known. Here, with retrieval and reranking fixed, we cross two generators, GPT-5.6 Terra and Gemma 4 31B, with two inputs, the reranked documents and claims extracted from them, and compare the answers pairwise with an LLM judge. With either generator the answer written from claims is preferred, by a similar margin, but claims do not make up for the weaker generator: GPT-5.6 Terra on documents beats Gemma 4 31B on claims on 116 of 119 narratives. We also find that no judge we tested is the most order-consistent on both of two close comparisons. Our submitted run, GPT-5.6 Terra writing from claims, has the highest nugget coverage of any evaluated run on the 25 narratives with nuggets written by NIST assessors. Our code will be available at https://github.com/fulaibaowang/trec-rag.",
+    "published_date": "2026-12-08T11:38:50Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12984v1",
+    "score": {
+      "total_score": 0.382,
+      "keyword_score": 0.136,
+      "recency_score": 0.955,
+      "matched_keywords": [
+        "RAG"
+      ],
+      "days_since_published": 1.3
+    },
+    "claim": "Examines evidence preparation versus generator strength in a RAG track, directly relating to claim verification and pipeline orchestration.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.3645,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12854v1",
+    "title": "ProSPECT: Progress-State Consistency for Task Progress Tracking and Error Propagation Control in LLM Agents",
+    "authors": [
+      "Tengda Guo",
+      "Qingyue Zhang",
+      "Shuocheng Hei",
+      "Juntian Huang",
+      "Shao-Lun Huang"
+    ],
+    "abstract": "Large language model (LLM)-based agents have demonstrated increasing capability in executing long-horizon tool-interaction tasks. However, existing agent supervision methods mainly rely on final task outcomes or explicit error detection, limiting their ability to determine whether intermediate actions genuinely advance the task before failures emerge. During execution, irrelevant actions, redundant exploration, and unverified action consequences may consume interaction budgets and allow local deviations to propagate into trajectory-level failures. To address this challenge, we introduce Task Progress Tracking, which evaluates whether an agent action establishes new task-relevant facts supported by environmental evidence while satisfying task constraints and preserving previously established progress. We formulate Task Progress Tracking as a consistency verification problem between action semantics and external task states, and propose ProSPECT, a lightweight online framework for progress tracking and error propagation control in LLM agents. ProSPECT maintains an external progress state independent of the actor and performs prospective and retrospective consistency verification before and after action execution. It combines rule-based risk screening with a structured LLM verifier to identify state inconsistencies and provides localized feedback to guide the original agent in correcting subsequent behaviors without requiring a dedicated recovery agent or full trajectory replanning. Furthermore, we construct ProSPECT-Diag, a diagnostic benchmark for task progress assessment and first-error localization. Experiments on WebShop, $\u03c4^2$-bench, and AppWorld demonstrate that ProSPECT improves long-horizon task execution reliability while introducing limited computational overhead.",
+    "published_date": "2026-12-08T10:04:38Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12854v1",
     "score": {
       "total_score": 0.381,
+      "keyword_score": 0.136,
+      "recency_score": 0.953,
+      "matched_keywords": [
+        "LLM agents"
+      ],
+      "days_since_published": 1.4
+    },
+    "claim": "Proposes progress\u2011state consistency tracking to control error propagation across LLM agent pipelines, aligning with modular handoff supervision.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.608,
+      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
+      "matched_source": "note_multi_agent_systems.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt merely raises the problem of error propagation in multi\u2011agent LLM pipelines and does not present or support a specific solution like progress\u2011state consistency tracking or modular handoff supervision."
+  },
+  {
+    "arxiv_id": "2612.12681v1",
+    "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+    "authors": [
+      "Baicheng Chen",
+      "Anirudh Satheesh",
+      "Lingzhi Yuan",
+      "Drew Gjerstad",
+      "Andrew Mendez",
+      "Ami Britti Antoni Gnanaraj",
+      "Mingyu Kang",
+      "Benjamin Leinwand",
+      "Andrew Adams Schoen",
+      "Furong Huang"
+    ],
+    "abstract": "Latent communication lets language-model agents exchange continuous representations directly, but removes the textual handoffs inspected by conventional text-based monitors. We introduce LatentShield, which combines a two-scale communication architecture with safety monitoring at decision boundaries. Rather than propagate latent states through an entire agent graph, we partition the workflow into Multi-Agent Decision Units (MDUs): agents communicate in latent space within each MDU, while only token-space messages cross MDU boundaries. Each MDU ends at a designated decision node. Immediately before that node generates the unit's token output, LatentShield reads the contributor latent trajectory and predicts the risk of harmful compliance. A trainable readout applies learned-query attention to pool the variable-length trajectory and uses an MLP aligner to map the pooled representation into the hidden space of a frozen Llama Guard, without decoding the intermediate communication to text. If the risk score exceeds a validation-selected threshold, LatentShield adds a safety instruction before generation. Across the five backbones, LatentShield achieves the lowest mean failure rate among the evaluated latent-monitoring methods while retaining competitive benign utility overall. On Qwen3-4B, it reduces mean failure rate by 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure also transfers without retraining to the evaluated unseen MDU sizes and communication graphs. We further evaluate adaptive prompt-injection attacks and agentic workflows. Together, these results support decision-boundary monitoring as a practical safety interface for latent multi-agent systems.",
+    "published_date": "2026-12-08T07:59:05Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12681v1",
+    "score": {
+      "total_score": 0.38,
       "keyword_score": 0.136,
       "recency_score": 0.95,
       "matched_keywords": [
@@ -148,338 +152,143 @@
       ],
       "days_since_published": 1.5
     },
-    "claim": "Analyzes cognitive bias in LLM\u2011based multi\u2011agent systems, tying into our theme on deterministic safety checks for language model agents.",
+    "claim": "Adds decision\u2011boundary monitoring to latent multi\u2011agent communication, providing deterministic safety checks for language\u2011model agents.",
     "claim_verified": {
       "verified": true,
-      "best_match_score": 0.6506,
+      "best_match_score": 0.5405,
+      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
+      "matched_source": "note_multi_agent_systems.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt merely identifies error\u2011propagation as an open problem and describes coordination patterns, without mentioning decision\u2011boundary monitoring or deterministic safety checks, so the claim invents a solution not present in the source."
+  },
+  {
+    "arxiv_id": "2612.12639v1",
+    "title": "Poisoning Multimodal RAG Through Visual Content Alone: Attacks, Analysis, and Defenses",
+    "authors": [
+      "Rujin Liang",
+      "Siyuan Chen",
+      "Zhongpu Chen",
+      "Zhenzhu Chen",
+      "Zhi-Jie Wang",
+      "Yu Zhao",
+      "Yuhao Lei",
+      "Xin Miao"
+    ],
+    "abstract": "Multimodal retrieval-augmented generation (RAG) is vulnerable to visual knowledge poisoning when retrieved images misrepresent query-relevant facts. Prior work on multimodal RAG poisoning largely targets these systems through textual payloads, such as manipulated captions or text embedded in images, and reports aggregate attack success rates (ASRs), which obscure how often poisoned evidence overturns otherwise correct answers. Meanwhile, existing image factuality benchmarks overlook how entity and question context shape judgments. To this end, we present Vis-Poison, a novel purely visual knowledge poisoning attack, together with a knowledge-aware evaluation that defines two knowledge regimes based on whether the generator answers correctly without retrieval. To assess how well multimodal large language models (MLLMs) detect visual misinformation, we introduce the Visual Evidence Factuality Benchmark (VEF-Bench), comprising 1,260 factual--counterfactual image pairs, and evaluate MLLMs under progressively richer entity and question context. Building on this capability, we propose a defense that screens retrieved images for factual errors before generation. On two 30K-entry knowledge bases, black-box end-to-end ASRs range from 53.2% to 59.7%, reaching 76.6% in evaluated gray-box settings; given poisoned images, all five black-box generators yield the attacker-desired answer on over 60% of questions answered correctly without retrieval. Across six MLLMs, incorporating entity names and questions raises average visual factuality F1 from 27.1% to 47.6%. Applying this context-aware screening reduces average end-to-end ASR from 56.0% to 33.3%. These findings expose a substantial gap between consuming visual knowledge and verifying its factuality, highlighting visual factual discernment as critical for secure multimodal RAG.",
+    "published_date": "2026-12-08T07:36:08Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12639v1",
+    "score": {
+      "total_score": 0.38,
+      "keyword_score": 0.136,
+      "recency_score": 0.949,
+      "matched_keywords": [
+        "RAG"
+      ],
+      "days_since_published": 1.5
+    },
+    "claim": "Analyzes visual\u2011only poisoning attacks on multimodal RAG and proposes defenses, linking to claim verification security.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.4673,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12523v1",
+    "title": "Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents",
+    "authors": [
+      "Hemanth HM"
+    ],
+    "abstract": "Attaching large Model Context Protocol (MCP) or SDK tool catalogs (60-443+ schemas) directly to LLM agents inflates prompt length by up to 124k tokens per request, collapses tool selection accuracy on compact local models, and can break provider prefix caching when mutated per turn. We present Tool-Prune (v0.4.0), an open-source JavaScript and Python library for calibrated tool selection and schema pruning unifying three execution tiers: (1) TurboQuant, a zero-dependency offline 1024-dimensional retriever combining schema-weighted feature extraction, corpus-IDF Count-Sketch, Fast Walsh-Hadamard rotation, 4-bit symmetric PolarQuant, and 1024-bit branchless SWAR Quantized Johnson-Lindenstrauss (QJL) residual correction (0.040 ms in Rust SIMD, 0.106 ms in pure JS, 0.93-1.45 ms in pure Python on 100 tools); (2) pluggable on-device WebGPU/WASM decision models (webml-kit); and (3) cloud TypeSafe System One (Jev) with calibrated choice probabilities and two-stage TurboQuant Top-200 shortlisting. An uncertainty-aware drop-off filter dynamically sizes the candidate set (returning empty on out-of-domain chat), while confidence-gated dispatch bypasses the LLM when confidence clears tau = 0.85. Across all 200 single-target queries and 443 unique tools of Gorilla BFCL_v3_multiple, offline TurboQuant achieves 99.0% local Top-1, 99.0% 100-tool Top-5, and 96.5-97.5% 443-tool Top-5 recall (outperforming identifier-split BM25), while two-stage Jev reaches 99.5% / 100.0% / 99.5%. On a 60-tool, 79-query benchmark across seven LLMs, TurboQuant cuts prompt tokens by 87% on Claude Haiku 5.5, Jev Top-3 preserves 97.5% accuracy at -71% tokens, direct dispatch routes 93.7% of queries at 105 ms P50 with zero LLM turns, and pruning lifts local Gemma 3 1B from 15.2% to 96.2%. Across 1,610 live Claude Code sessions, deferred Jev Top-5 pruning on 443 schemas halves warm-cache cost (USD 0.042 to USD 0.022/task).",
+    "published_date": "2026-12-08T05:58:02Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12523v1",
+    "score": {
+      "total_score": 0.38,
+      "keyword_score": 0.136,
+      "recency_score": 0.947,
+      "matched_keywords": [
+        "LLM agents",
+        "model context protocol",
+        "MCP"
+      ],
+      "days_since_published": 1.6
+    },
+    "claim": "Introduces schema pruning and confidence\u2011gated tool routing to reduce MCP size, directly targeting the Model Context Protocol tool standard.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.5152,
+      "supporting_excerpt": "# Beyond Fluent Generation: A CPU Reliability Benchmark for MCP-Style Tool Calling in Sub-2B Small Language Models for Edge Deployment\n\n**arXiv ID**: 2609.07370v1\n\n**Published Date**: 2026-09-07T11:44:38Z\n\n**Authors**: Abrar Shahriar Qurat-Ul-Ain Mastoi\n\n**PDF**: https://arxiv.org/pdf/2609.07370v1\n\n## Abstract\nResource constrained single-board computers including Raspberry Pi, NVIDIA Jetson Nano, Arduino UNO Q, Orange Pi, and LattePanda motivate on-device small language model (SLM) agents that reduce cloud dependence, improve data locality, and tolerate intermittent connectivity. Model Context Protocol (MCP)-style tool invocation demands more than fluent generation: an agent must emit machine-readable JSON, select the correct tool, supply all required arguments, and avoid unintended actions. We establish a platform-agnostic CPU baseline by evaluating five open-weight models below two billion parameters Phi-1.5, Pythia-1.4B, TinyLlama-1.1B-Chat, Qwen2.5-0.5B, and Qwen2.5-1.5B on 100 prompts spanning weather retrieval, web search, calculation, email composition, and task creation, under greedy decoding and nucleus sampling. A recovery parser strips Markdown fences, extracts brace-delimited substrings, and scores parseability, tool-name correctness, argument completeness, and value agreement. Under this criterion, Qwen2.5-1.5B achieves 75% (greedy) and 79% (sampling); Qwen2.5-0.5B achieves 72% (greedy) but drops to 32% under sampling. Phi-1.5 scores 0%; Pythia and TinyLlama reach at most 7%. A strict post-hoc audit finds only 5 of 1,000 raw responses directly parseable as JSON, exposing near-total dependence on output recovery. A CPU resource probe shows Qwen2.5-1.5B requires 7,960 MiB and 30.782 s mean latency; Qwen2.5-0.5B uses 3,637 MiB and 10.627 s, revealing a reliability-resource trade-off for edge deployment. These results do not cover the named boards directly or a full MCP implementation. Safe deployment requires schema validation, constrained generation, least-privilege execution, and human escalation for consequential actions.\n\n## Established Connection Claim\nEvaluates MCP\u2011style tool calling on edge devices, establishing a benchmark for the Model Context Protocol standard.\n",
+      "matched_source": "approved_2609_07370v1.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt only benchmarks MCP\u2011style tool calling on edge devices and does not introduce schema pruning or confidence\u2011gated routing, so the claim misrepresents what the paper actually presents."
+  },
+  {
+    "arxiv_id": "2612.12320v1",
+    "title": "EconSecBench: Benchmarking the Economic Security of LLM Agents",
+    "authors": [
+      "Samuele Marro",
+      "Vittorio Rivabella",
+      "Marcello Politi",
+      "Samir Salman",
+      "Davide Crapis",
+      "Federico Bianchi",
+      "Philip Torr"
+    ],
+    "abstract": "Agents entrusted with managing business operations are expected to act in the best interests of their companies. Even simple uses of agent capabilities, such as making a purchase, issuing a refund, or making changes to a contract, may have monetary consequences in case of mistakes or manipulation. We introduce EconSecBench, a benchmark of 48 scenarios to test the ability of LLM-based agents to complete economically consequential business requests, both benign and adversarial. We conduct an extensive empirical study evaluating 10 different language models across all scenarios and settings (for a total of 2,880 agent-environment episodes). We find that all ten models incur losses when subject to adversarial business interactions, with loss rates ranging from 5.6% to 74.3%, while nine models incur economic loss even in genuine settings. Together, our results highlight the importance of studying the economic security of business agents as a distinct challenge, involving both failure to successfully accomplish business tasks and falling victim to adversarial business interactions.",
+    "published_date": "2026-12-08T02:02:54Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12320v1",
+    "score": {
+      "total_score": 0.378,
+      "keyword_score": 0.136,
+      "recency_score": 0.942,
+      "matched_keywords": [
+        "LLM agents",
+        "LLM-based agents"
+      ],
+      "days_since_published": 1.7
+    },
+    "claim": "Provides a benchmark for economic security of LLM agents, evaluating error consequences and safety in tool\u2011enabled decision making.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.6158,
       "supporting_excerpt": "An LLM agent is a loop: the model reasons about a goal, optionally calls a tool, observes the result, and repeats until done. Most of the interesting engineering isn't in the model \u2014 it's in what you let the agent touch, and where a human or a deterministic check sits before anything irreversible happens.",
       "matched_source": "note_language_model_agents.md"
     },
     "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt never discusses cognitive bias, only describing the agent loop and safety architecture, so it doesn\u2019t substantiate a claim about analyzing bias in multi\u2011agent systems."
+    "skeptic_objection": "The excerpt describes how LLM agents operate and where safety checks can be placed, but it never mentions creating or providing a benchmark that assesses economic security, error consequences, or safety in tool\u2011enabled decision making."
   },
   {
-    "arxiv_id": "2612.10424v1",
-    "title": "ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration",
+    "arxiv_id": "2612.12564v1",
+    "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG",
     "authors": [
-      "Keda Tao",
-      "Yuxuan Wang",
-      "Zhenghao Xing",
-      "Minghao Han",
-      "Wenjie Du",
-      "Qize Yang",
-      "Yunfei Chu",
-      "Yangze Li",
-      "Pheng-Ann Heng",
-      "Jin Xu",
-      "Huan Wang"
+      "Chuhong Xu",
+      "Bo Su",
+      "Ziyao Chen",
+      "Ruiyang Xu",
+      "Shimeng Dai",
+      "Xinyu Qiu"
     ],
-    "abstract": "Long-form video understanding requires localizing and integrating sparse evidence within a constrained context budget, where passive perception offers limited flexibility for acquiring query-relevant observations. Although video agents inspired by \"thinking with images\" introduce interactive visual tools, many still rely on coarse initial frame scans to localize candidate regions, which has challenged the resolution of the fundamental trade-off between temporal coverage and sampling density. To this end, we introduce ParaOmniAgent, a native omnimodal agent that synergizes active media exploration with parallel sub-agent delegation. ParaOmniAgent actively interrogates audio-visual streams, dynamically modulating sampling density and spatial resolution according to reasoning demands while retaining directly acquired raw media for cross-round reasoning. To alleviate the context memory bottleneck, we design a SubAgent tool that executes delegated subtasks in parallel within isolated contexts, guided by task-specific prompts from the main agent, and returns concise textual findings. To operationalize this framework, we couple mixed agentic supervised fine-tuning with Joint Main--Sub Group Sequence Policy Optimization (JMS-GSPO). By propagating trajectory-level advantages from the main agent, JMS-GSPO jointly optimizes main agent orchestration and sub-agent perception without requiring auxiliary subtask rewards. Extensive experiments demonstrate that ParaOmniAgent achieves state-of-the-art performance, consistently outperforming the agentic and static models. Compared with the end-to-end baseline, ParaOmniAgent delivers average absolute gains of 8.3, 16.2, 5.8, and 12.4 percentage points on the VQA, TG, AVQA, and L-AVQA tasks, respectively, while using fewer total tokens.",
-    "published_date": "2026-12-07T06:26:46Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10424v1",
+    "abstract": "In retrieval-augmented generation, cached answers and model-written notes can serve queries after source withdrawal. Large language model (LLM) memory writing changes which retrieved claims survive this withdrawal and what recovery must remove. We compare memory transformations and writer models on fixed input answers. On public question-answering inputs, two human annotators find that Claude Haiku rewriting leaves fewer planted claims than deterministic extraction while discarding more initially correct content. Paired input-to-memory comparisons reveal losses concealed by final correctness totals, as gains on other inputs offset some discarded answers. On a fixed subset, replacing Claude Haiku with GPT-5.6 Sol under the same correction-capable prompt increased target retention from 10/43 to 36/43 under the primary annotator. The second annotator confirmed the increase. On 200 newly assigned facts, the same Haiku prompt omits the supplied value from most outputs for both valid and invalid inputs. Human later-answer labels associate retained claims with subsequent adoption after withdrawal. A prototype records generation-time dependencies to compare recovery policies over the same stored state. In offline replay of fixed queries, full cascade invalidates all recorded descendants of revoked sources, including useful notes. Screening those descendants with a content detector preserves more useful notes but can leave planted claims. Regeneration restores memory availability and raises the correct-only memory count while losing some previously correct content. The LLM writer's semantic choices shape post-revocation content and what recovery must remove.",
+    "published_date": "2026-12-08T06:38:15Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12564v1",
     "score": {
-      "total_score": 0.381,
-      "keyword_score": 0.136,
-      "recency_score": 0.951,
-      "matched_keywords": [
-        "tool use",
-        "agent orchestration"
-      ],
-      "days_since_published": 1.5
-    },
-    "claim": "Introduces ParaOmniAgent with active tool use and parallel collaboration, embodying multi\u2011agent coordination and tool\u2011use contract principles.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.4495,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.11415v1",
-    "title": "Chat-First Data Analytics",
-    "authors": [
-      "Ulrich Matter"
-    ],
-    "abstract": "Using natural language to drive data analysis is an old idea, but large language models (LLMs) have made it suddenly ubiquitous. A widely observed and concerning workflow has users upload a dataset to ChatGPT and ask for an analysis; the model generates and executes code on a remote virtual machine, producing results that are difficult to verify, difficult to reproduce, and incompatible with data-privacy requirements. This paper presents a different approach: chat-first data analytics. It rests on three principles: First, interpretation and computation are separate. Second, methods are pre-validated, not generated. Third, only metadata and aggregates are transmitted, never the dataset itself. The LLM interprets the user's intent and selects tools; pre-implemented, validated methods compute the results. prompt2analytics implements this approach as an econometrics and data analytics library in pure Rust, exposed through the Model Context Protocol (MCP) for integration with LLMs. The library exposes 143 statistical and econometric methods through the chat interface (such as regression, panel data, and time series), of which the core estimators and tests are validated against established R packages (475 entries pinned to R reference cases). We run an end-to-end evaluation of the deployed system through its web interface. It completes 95.8% of scored steps with perfect context retention across conversations. An additional single-turn benchmark over six models and 96 prompts shows that tool selection, parameter extraction, and numerical correctness can be achieved even by small models. A 3B-parameter model scores 84%, nine points below the best cloud model and within about five points of the next two. Fully private usage of prompt2analytics on modern consumer hardware is thus possible and practical.",
-    "published_date": "2026-12-07T16:28:03Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11415v1",
-    "score": {
-      "total_score": 0.353,
+      "total_score": 0.348,
       "keyword_score": 0.091,
-      "recency_score": 0.965,
-      "matched_keywords": [
-        "model context protocol",
-        "MCP"
-      ],
-      "days_since_published": 1.1
-    },
-    "claim": "Analyzes chat\u2011first data analytics pipelines where LLMs generate and execute code, reflecting tool\u2011use contracts and deterministic safety concerns.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.4805,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.10922v1",
-    "title": "PR-Agent: A Collaborative Multi-Agent System with Proposal-to-Resolution Reasoning for Few-Shot Medical Image Segmentation",
-    "authors": [
-      "Zijie Shen",
-      "Aiwen Liu",
-      "Ahmad Muhammad",
-      "Chengguang Zhu"
-    ],
-    "abstract": "Few-shot medical image segmentation (FSMIS) aims to segment unseen targets from only a few annotated examples. Existing training-free methods primarily rely on visual correspondence to transfer support annotations, making them vulnerable to appearance variations and visually similar distractors. Although multimodal large language models (MLLMs) provide semantic reasoning capabilities, directly applying them to training-free FSMIS is often unstable and susceptible to hallucinations. To address these limitations, we propose PR-Agent, a training-free collaborative multi-agent framework based on proposal-to-resolution reasoning. Rather than making open-ended spatial predictions, PR-Agent constructs compact slice and point proposals from support-guided visual evidence and employs MLLMs to resolve them through constrained reasoning. Four specialized agents collaborate on key-slice selection, target localization, segmentation, and verification. A verification-driven feedback mechanism further evaluates segmentation quality and support--query semantic consistency, enabling unreliable predictions to be iteratively corrected before error propagation. Extensive experiments on eleven tasks across three medical image datasets demonstrate that PR-Agent achieves state-of-the-art overall performance among training-free FSMIS methods and substantially outperforms existing MLLM-based segmentation agents.",
-    "published_date": "2026-12-07T12:13:59Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10922v1",
-    "score": {
-      "total_score": 0.351,
-      "keyword_score": 0.091,
-      "recency_score": 0.959,
-      "matched_keywords": [
-        "multi-agent systems"
-      ],
-      "days_since_published": 1.2
-    },
-    "claim": "Presents a collaborative multi\u2011agent framework for few\u2011shot segmentation, exemplifying coordination mechanisms central to our multi\u2011agent systems theme.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.4966,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.10184v1",
-    "title": "GraphToolBench: Benchmarking LLMs for Sequential Graph Comprehension and Conflict Identification in Tool Learning",
-    "authors": [
-      "Feiyang Li",
-      "Arijit Khan",
-      "Zhan Shi",
-      "Peng Fang",
-      "Fang Wang",
-      "Dan Feng"
-    ],
-    "abstract": "Large language models (LLMs) have advanced rapidly but still exhibit outdated knowledge, unreliable reasoning, and limited real-world interaction. Tool learning addresses these gaps by enabling models to call external tools across four stages: task planning, tool selection, tool calling, and response generation. Current benchmarks mainly focus on final answer accuracy and do not assess intermediate capabilities such as sequential graph comprehension or quantitative conflict detection between tool outputs and model knowledge; they also overlook the significance of one-time generation for LLMs. We introduce GraphToolBench, a comprehensive benchmark that covers all four tool learning stages and reduces practical constraints by providing an offline Model Context Protocol (MCP) Function library of executable Python functions derived from online tools. We develop a sampling procedure, named Conflict Potential Random Sampling (CPRS) to produce tool sets with controllable levels of disagreement between tool results and model knowledge. In view of these tool sets, we integrate the advanced LLM with human expertise to generate data that align with the characteristics of the four phases of tool learning. We further present GraphToolEval, a multi-dimensional evaluation suite that measures sequential graph understanding and conflict identification. Empirical results demonstrate deeper and more granular insights than prior benchmarks.",
-    "published_date": "2026-12-07T01:53:42Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10184v1",
-    "score": {
-      "total_score": 0.347,
-      "keyword_score": 0.091,
-      "recency_score": 0.945,
-      "matched_keywords": [
-        "model context protocol",
-        "MCP"
-      ],
-      "days_since_published": 1.7
-    },
-    "claim": "Benchmarks LLMs on sequential graph tool learning, directly evaluating tool\u2011use interface contracts.",
-    "claim_verified": {
-      "verified": true,
-      "best_match_score": 0.5892,
-      "supporting_excerpt": "Tool use lets an LLM extend its reasoning by calling external functions mid-generation. Key lesson: a tool's docstring is the interface contract \u2014 vague documentation causes far more wrong or missing arguments than the underlying model's raw capability would predict.",
-      "matched_source": "note_tool_use.md"
-    },
-    "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt discusses the importance of clear docstrings for tool\u2011use but never mentions benchmarking, sequential graph tools, or any systematic evaluation of interface contracts, so it doesn\u2019t substantiate the claim."
-  },
-  {
-    "arxiv_id": "2612.11599v1",
-    "title": "Beyond Error Detection: Uncertainty Reveals Repairability at Tool-Selection Boundaries",
-    "authors": [
-      "Wenrui Xu"
-    ],
-    "abstract": "LLM agents that use tools increasingly rely on escalation guided by uncertainty to decide when a stronger LLM should replace a base LLM's action. However, uncertainty indicates where intervention may be needed, not whether it will help: replacement may Repair an error, repeat the same failure, preserve a correct action, or Damage it. At explicit tool selection boundaries, uncertainty contains transition information beyond error likelihood. We decompose escalation value into error opportunity, conditional Repair rate among base errors, conditional Damage rate among base-correct decisions, and the resulting Repair minus Damage Net mass. With LoTIS (Logit-based Tool-selection Intrinsic Signal), a set of four boundary measures derived from logits, we examine three base LLMs and two strong LLMs across three agent tool selection benchmarks. Regions of high uncertainty contain more base errors, and those errors have higher",
-    "published_date": "2026-12-07T18:06:12Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11599v1",
-    "score": {
-      "total_score": 0.322,
-      "keyword_score": 0.045,
-      "recency_score": 0.967,
-      "matched_keywords": [
-        "LLM agents"
-      ],
-      "days_since_published": 1.0
-    },
-    "claim": "Investigates uncertainty\u2011driven escalation at tool\u2011selection boundaries, addressing tool\u2011use contracts and deterministic safety checks.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.4451,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.11426v1",
-    "title": "Towards Collaborative Intelligence: A Roadmap of Multi-Agent Collaboration",
-    "authors": [
-      "Yuanyu Fu",
-      "Ruicheng Ma",
-      "Yuyuan Feng",
-      "Nanqing Wang",
-      "Chenyang Wang",
-      "Changrui Zhang",
-      "Haoyu Dou",
-      "Yilin Xiao",
-      "Juan Chen",
-      "Jiapu Wang",
-      "Cunquan Qu",
-      "Qi Wang",
-      "Xin Wang",
-      "Xiao Huang",
-      "Qinggang Zhang\u2020",
-      "Yi Chang"
-    ],
-    "abstract": "Large Language Model (LLM)-based agents struggle with complex, long-horizon tasks due to bounded context windows, narrow reasoning trajectories, and limited self-correction. Multi-agent systems address these limitations through collaborative intelligence, defined as the system-level capability to solve complex tasks via specialized roles, parallel exploration, and cross-verification. Effective collaboration requires organizational design and runtime coordination to mitigate communication overhead, state inconsistency, and cascading errors. This paper presents a systematic review of collaborative intelligence in LLM-based multi-agent systems, covering its foundations, mechanisms, and future directions. We first introduce the concepts of individual intelligence, multi-agent systems, and collaborative intelligence. We then examine three interconnected aspects: (i) Collaborative Organization, covering system architectures, collaborative patterns, and interaction modes; (ii) Runtime Coordination, covering organization selection, inter-agent communication, and runtime state management; and (iii) System Evolution, covering feedback-driven evolution of individual agents, collaborative systems, and their improvement policies. Together, these aspects explain how multi-agent systems are structured, coordinated, and improved. We identify major challenges that constrain collaborative intelligence and discuss promising directions for future research. We also review datasets and benchmarks by evaluation target, examining task performance, collaboration, communication, and system evolution. Finally, we survey applications across domains to illustrate the potential of multi-agent collaboration in complex, knowledge-intensive, and real-world tasks. This review provides a structured understanding of collaborative intelligence and informs the design of effective, reliable, and evolvable multi-agent systems.",
-    "published_date": "2026-12-07T16:32:40Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.11426v1",
-    "score": {
-      "total_score": 0.321,
-      "keyword_score": 0.045,
-      "recency_score": 0.965,
-      "matched_keywords": [
-        "multi-agent systems"
-      ],
-      "days_since_published": 1.0
-    },
-    "claim": "Explores multi\u2011agent collaboration architectures, directly addressing the coordination challenges noted in our theme on multi\u2011agent systems coordination and error propagation.",
-    "claim_verified": {
-      "verified": true,
-      "best_match_score": 0.715,
-      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
-      "matched_source": "note_multi_agent_systems.md"
-    },
-    "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt merely raises coordination and error\u2011propagation questions rather than providing concrete solutions, so it doesn\u2019t actually \u201cdirectly address\u201d the challenges claimed."
-  },
-  {
-    "arxiv_id": "2612.10794v1",
-    "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
-    "authors": [
-      "Sujoy Nath",
-      "Aswini Kumar",
-      "Archana Yadav",
-      "Akshay Nambi",
-      "Tanmoy Chakraborty"
-    ],
-    "abstract": "Large Language Model (LLM) based agentic systems are increasingly deployed for complex, long-horizon tasks involving reasoning, planning, and tool use. Current evaluation benchmarks rely almost exclusively on final task success, treating the agent's decision-making process as a black box. The outcome-centric approach fails to capture execution quality, masking how failures arise during intermediate steps, and obscuring why agents with similar success rates can exhibit substantially different failure dynamics. Our investigation shows that agent reliability must be evaluated at the execution trajectories by introducing a unified execution-level failure taxonomy that localizes breakdowns across the agent's decision pipeline, categorizing distinct execution pathologies without relying on task-specific ground truth. We propose a suite of reference-free trajectory meta-metrics, Tool Usage Entropy (TUE), Plan Distribution Divergence (PDD), and Reasoning-Action Correlation (RAC), to quantify critical execution properties such as tool-use diversity, planning stability, and reasoning-action alignment. Our empirical analysis across diverse agentic frameworks on the GAIA benchmark, with additional validation on WebVoyager, demonstrates that these metrics effectively diagnose execution health and isolate error propagation patterns that remain hidden under standard success rates. Validated by a human evaluation study that confirms strong alignment with expert judgment, this trajectory-level framework provides standardized diagnostics for evaluating and building more reliable autonomous systems.",
-    "published_date": "2026-12-07T10:32:32Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10794v1",
-    "score": {
-      "total_score": 0.319,
-      "keyword_score": 0.045,
-      "recency_score": 0.957,
-      "matched_keywords": [
-        "tool use"
-      ],
-      "days_since_published": 1.3
-    },
-    "claim": "Provides a failure\u2011centric evaluation of agentic systems, shedding light on error propagation and safety checks consistent with our multi\u2011agent and deterministic safety themes.",
-    "claim_verified": {
-      "verified": true,
-      "best_match_score": 0.5628,
-      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
-      "matched_source": "note_multi_agent_systems.md"
-    },
-    "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt merely raises an open question about error propagation without actually evaluating failures or detailing safety checks, so it does not substantively provide a failure\u2011centric assessment."
-  },
-  {
-    "arxiv_id": "2612.10809v1",
-    "title": "When Failures Are Treated as Successes: A Contract-Guided Study of Agent Integrations",
-    "authors": [
-      "Tairan Dan"
-    ],
-    "abstract": "When an agent framework converts a failed tool result between protocol and runtime formats, the converted object can keep its error text while the host framework treats the call as successful. Across nine conversion paths in five open-source implementations (Microsoft Agent Framework Python and Go, Google ADK, LlamaIndex, and BeeAI TypeScript), we combine contract analysis with three matched executions: a failed tool call through the original converter, the same failure routed through the host's error channel, and a successful control. Targeted converter edits and public-API reruns isolate the resulting effects on outgoing requests and runtime policies. In MAF Python, two adjacent serializers independently drop failure status: fixing only the first restores the wire error while leaving the outgoing Bedrock request marked successful, and an empty error string survives both fixed serializers yet still evaluates to success at the consumer. In MAF Go, full MCP failure payloads survive while an alternative error-channel mapping changes consecutive-error budget behavior; across 90 sequence-limit combinations (270 directly instrumented runs), identical continue decisions still conceal divergent internal failure counters. Contract analysis separates one directly supported defect, five conditional cases, two unresolved ordinary-return paths, and one permitted policy contrast. These findings clarify which conversions must preserve failure status, why regression tests must span composed conversions and inspect step-level policy state, and how contracts determine the expected consumer behavior.",
-    "published_date": "2026-12-07T10:43:24Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10809v1",
-    "score": {
-      "total_score": 0.319,
-      "keyword_score": 0.045,
-      "recency_score": 0.957,
-      "matched_keywords": [
-        "MCP"
-      ],
-      "days_since_published": 1.3
-    },
-    "claim": "Examines contract\u2011guided agent integrations where failure handling is misinterpreted as success, highlighting interface contract and error propagation issues.",
-    "claim_verified": {
-      "verified": true,
-      "best_match_score": 0.5236,
-      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
-      "matched_source": "note_multi_agent_systems.md"
-    },
-    "confidence_tier": "verified_flagged",
-    "skeptic_objection": "The excerpt discusses generic error propagation in multi\u2011agent coordination but never mentions contract\u2011guided integrations or misinterpreting failures as successes, so the claim adds elements not present in the source."
-  },
-  {
-    "arxiv_id": "2612.10637v1",
-    "title": "SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs",
-    "authors": [
-      "Donghun Kang",
-      "Che Hyun Lee",
-      "Sangkwon Park",
-      "Youngho Cho",
-      "Jiheum Yeom",
-      "Junho Kim",
-      "Heeseung Kim",
-      "Sungroh Yoon"
-    ],
-    "abstract": "Most general-purpose Audio Large Language Models (Audio LLMs) accept only single-channel audio and therefore cannot use inter-channel spatial cues. Existing approaches to spatial audio understanding internalize these cues by feeding dense features extracted from multichannel First-Order Ambisonics (FOA) recordings into the model, at a potential cost to general audio understanding. Spatial measurement can instead be externalized: signal-processing estimators compute quantities such as sound direction directly from FOA recordings and provide their outputs to an unchanged Audio LLM. To reliably measure the queried target, however, such an estimator must operate on a target-informative window in which the queried sound is clear and overlap is limited. We introduce SONATINE, a tool-integrated reasoning framework in which spatial estimators act as tools and the Audio LLM, which receives only the question and the mono channel, specifies a time window as an argument to each tool call. To teach this adaptive window selection and general spatial tool use, we construct SONATINE-15k, a dataset of 14,990 tool-use trajectories, and use it for Supervised Fine-Tuning (SFT), followed by Group Relative Policy Optimization (GRPO). On SO-Bench, our 7B model surpasses all evaluated internalized spatial baselines while using far fewer spatial QA examples, with its largest advantage under heavy source overlap. By externalizing spatial measurement, SONATINE also enables spatial audio understanding in closed-source models through prompting alone, helps retain general audio understanding, and supports transfer from FOA to a six-channel format without further training by changing only the tool implementations.",
-    "published_date": "2026-12-07T08:56:31Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10637v1",
-    "score": {
-      "total_score": 0.318,
-      "keyword_score": 0.045,
-      "recency_score": 0.954,
-      "matched_keywords": [
-        "tool use"
-      ],
-      "days_since_published": 1.4
-    },
-    "claim": "Demonstrates tool\u2011integrated reasoning for spatial audio understanding, exemplifying the tool\u2011use and interface contract considerations of our second theme.",
-    "claim_verified": {
-      "verified": false,
-      "best_match_score": 0.392,
-      "supporting_excerpt": null,
-      "matched_source": null
-    },
-    "confidence_tier": "rejected",
-    "skeptic_objection": null
-  },
-  {
-    "arxiv_id": "2612.10638v1",
-    "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
-    "authors": [
-      "Ruijie Du",
-      "Yanning Shen"
-    ],
-    "abstract": "Retrieval-Augmented Generation (RAG) improves language model generation by incorporating external documents, but most RAG systems rely on large language models (LLM) that are costly to deploy and difficult to fine-tune. Knowledge distillation provides a natural way to transfer the capability of a large teacher model to a smaller student model. However, existing distillation methods mainly focus on the generator and neglect the interaction between retrieval and generation. In RAG, a retriever optimized for the teacher may not be optimal for the student, since smaller models can have different reasoning capacity and may require different retrieved evidence. In this paper, we study student-aware retrieval distillation for RAG, where both the student language model and retriever are trainable. We propose a joint distillation objective that transfers teacher knowledge while adapting the retriever to better support the student generation process. Experiments show that the proposed method outperforms pure distillation, and that models trained on individual datasets can generalize to mixed-source QA settings. Perplexity results also show clear improvements under the proposed objective, indicating that the retriever provides context more compatible with the student generation behavior.",
-    "published_date": "2026-12-07T08:56:31Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10638v1",
-    "score": {
-      "total_score": 0.318,
-      "keyword_score": 0.045,
-      "recency_score": 0.954,
+      "recency_score": 0.948,
       "matched_keywords": [
         "RAG"
       ],
-      "days_since_published": 1.4
+      "days_since_published": 1.6
     },
-    "claim": "Presents student\u2011aware distillation for RAG via joint fine\u2011tuning, contributing to the Retrieval\u2011Augmented Generation theme.",
+    "claim": "Studies how LLM\u2011written memory survives source revocation, addressing claim persistence and targeted invalidation in RAG.",
     "claim_verified": {
       "verified": false,
-      "best_match_score": 0.2709,
+      "best_match_score": 0.3788,
       "supporting_excerpt": null,
       "matched_source": null
     },
@@ -487,16 +296,145 @@
     "skeptic_objection": null
   },
   {
-    "arxiv_id": "2612.10422v1",
-    "title": "Distributed Natural Policy Gradient Primal-Dual Methods for Constrained Multi-Agent Reinforcement Learning",
+    "arxiv_id": "2612.13552v1",
+    "title": "Training Language Models to Orchestrate Their Own Exploration",
     "authors": [
-      "Chenhua Fan",
-      "Xuanyu Cao",
-      "Honghao Wei"
+      "Ian Wu",
+      "Yuxiao Qu",
+      "Amrith Setlur",
+      "Shilun Li",
+      "Xuandi Ren",
+      "Satyaki Chakraborty",
+      "Venkatesan Guruswami",
+      "Aviral Kumar"
     ],
-    "abstract": "Multi-agent systems arise in many real-world applications, including connected vehicles, robot teams, and wireless networks. Distributed reinforcement learning enables agents in these systems to learn coordinated policies using local observations and communication with their neighbors. In many applications, however, agents must also satisfy safety or resource constraints defined at the system level. Enforcing such constraints is challenging because no agent can evaluate the global cost from its local observations alone. Existing natural policy gradient primal-dual methods provide convergence guarantees for single-agent constrained Markov decision processes, whereas existing decentralized learning methods primarily address unconstrained objectives or agent-specific constraints. In this paper, we develop a distributed natural policy gradient primal-dual method for learning decentralized policies under a global cost constraint. Each agent updates its policy using the conditional advantages of the reward and constraint components affected by its actions and coordinates a Lagrange multiplier with its neighbors, without exchanging policy parameters or using gradient tracking. We further introduce an efficient event-triggered communication mechanism to reduce multiplier broadcasts. Under tabular softmax policies, self-local costs, and strict feasibility of a product policy, we establish $O(M^{-1/5})$ bounds for both the average squared primal Lagrangian stationarity residual and the constraint violation of the output mixture policy. Here, $M$ counts all rollouts under the specified conditional sampling oracle with a fixed batch size, excluding the cost of acquiring conditional initial states. Experiments on a cognitive-radio network illustrate the learning performance and communication savings of the proposed approach.",
-    "published_date": "2026-12-07T06:25:13Z",
-    "pdf_url": "https://arxiv.org/pdf/2612.10422v1",
+    "abstract": "LLMs have become increasingly capable of solving difficult problems, with much of this progress driven by scaling test-time compute through chain-of-thought (CoT) reasoning. However, we find that as generated CoT grows longer, an increasing fraction of computation is spent developing and refining approaches already pursued earlier in the same CoT, rather than exploring new directions. We call this phenomenon exploration contraction. Multi-agent orchestration offers a promising way to sustain further exploration: an orchestrator explicitly reasons about which directions to explore, while separate agents execute these directions in parallel. However, we find that existing LLMs struggle to orchestrate exploration effectively. They often spend substantial compute solving problems themselves, propose redundant directions, and terminate exploration prematurely, and these pathologies do not reduce as we scale model size. Consequently, multi-agent orchestration with existing LLMs yields only minor improvements over simple CoTs. To address this, we introduce LOrE (Learning to Orchestrate Exploration), a two-stage procedure for training an orchestrator LLM to coordinate multi-agent exploration. We first midtrain the model on synthetic rollouts designed to instill effective orchestration behaviors. We then optimize the orchestrator via multi-turn RL, combining downstream task rewards with an exploration bonus. Our 9B and 27B orchestrators trained with LOrE sustain broader exploration and continue improving performance as test-time compute scales beyond 1M tokens on research-level benchmarks in computer science, mathematics, and the natural sciences.",
+    "published_date": "2026-12-08T17:24:48Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.13552v1",
+    "score": {
+      "total_score": 0.321,
+      "keyword_score": 0.045,
+      "recency_score": 0.963,
+      "matched_keywords": [
+        "agent orchestration"
+      ],
+      "days_since_published": 1.1
+    },
+    "claim": "Trains LLMs to orchestrate their own exploration loops, contributing to deterministic safety checks and agentic self\u2011loop design.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.6433,
+      "supporting_excerpt": "An LLM agent is a loop: the model reasons about a goal, optionally calls a tool, observes the result, and repeats until done. Most of the interesting engineering isn't in the model \u2014 it's in what you let the agent touch, and where a human or a deterministic check sits before anything irreversible happens.",
+      "matched_source": "note_language_model_agents.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt says deterministic safety checks are external engineering choices, not something the LLM is trained to orchestrate, so the claim overstates the model\u2019s role in providing those checks."
+  },
+  {
+    "arxiv_id": "2612.13449v1",
+    "title": "Noesis: Enterprise Knowledge Retrieval Without Confabulation -- Conversations, Cross-Domain Synthesis, and Numerical Reasoning at Any Model Scale",
+    "authors": [
+      "Nicola Cogotti"
+    ],
+    "abstract": "We evaluate Noesis, a production deterministic-first retrieval system, on the four regimes where enterprise RAG actually runs: multi-turn conversations, cross-domain synthesis across separately maintained knowledge bases, numerical reasoning over financial documents, and grounded single-shot enterprise work. Current RAG and GraphRAG systems still produce confabulated values at rates exceeding 10% on real enterprise queries. Our headline results: (i) a 4B model on local hardware passes 125/125 on an enterprise certification battery over three production corpora, with zero confabulated values; (ii) the production system nearly doubles cross-domain bridge discovery over flat retrieval at the 2B edge class, with the advantage largest exactly where on-premises deployments operate; (iii) on a 1,000-question public multi-hop benchmark, the production configuration -- local 35B on the agentic path -- is the best of four path x model cells (85.15% content accuracy), matching the companion paper's frontier-API cell (84.95%) at zero per-token cost; zero of 4,000 answers are classified ungrounded; (iv) on two held-out corpora never seen -- enterprise SEC filings and research papers -- the same 4B system reaches 83.3% correct-or-partial, nine times the bare 4B (9.2%) and 6.3 points above flat retrieval, with zero confabulated values. Verifiability on the adversarial TAT-QA sample: 89% of correct answers traceable to source, versus 56% for conventional retrieval. All measurements come from one deployment across seven domains, with no per-domain tuning.",
+    "published_date": "2026-12-08T16:17:27Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.13449v1",
+    "score": {
+      "total_score": 0.32,
+      "keyword_score": 0.045,
+      "recency_score": 0.961,
+      "matched_keywords": [
+        "RAG"
+      ],
+      "days_since_published": 1.2
+    },
+    "claim": "Evaluates a deterministic retrieval system across conversational and numerical tasks, emphasizing reliable RAG without confabulation.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.5978,
+      "supporting_excerpt": "# Q2D-Web: A Large-Scale Benchmark for Retrieval in Agentic RAG Systems\n\n**arXiv ID**: 2609.08887v1\n\n**Published Date**: 2026-09-08T15:26:05Z\n\n**Authors**: Maximilian Schall, Sedigheh Eslami, Markus Krimmel, Antoine Chaffin, Louis Milliken, Bo Wang, Denis Bykov\n\n**PDF**: https://arxiv.org/pdf/2609.08887v1\n\n## Abstract\nEvaluating first-stage retrievers in large-scale production RAG requires a benchmark that pairs a large-scale corpus with a large set of agent-reformulated search queries based on real user queries and their conversation threads, and that labels many relevant documents per query. No existing public benchmark evaluates this setting: large-scale collections typically provide only a small number of evaluation queries, whereas benchmarks with many queries generally contain only millions of documents. Moreover, most benchmarks assess human-written queries, while the first-stage retrievers in agentic RAG pipelines serve machine-written reformulations whose distribution differs from human search behavior. To overcome these evaluation gaps, we introduce Q2D-Web (Query2Doc-Web), a large-scale agentic retrieval benchmark consisting of a 190M-document web corpus and 70k agentic search queries in ten languages, reformulated from real-world user queries in production systems. Q2D-Web provides three sets of fixed relevance judgments: agent citations, production rankings, and a combined set that unions both signals and adds LLM-based judgments of unlabeled pooled documents to reduce false negatives. We benchmark 13 retrievers including lexical, dense, and late-interaction models and find that their relative ordering is largely insensitive to the choice of judgment set, while diverging substantially across topical domains, query languages, and query types. To enable fast evaluation, we also study subcorpus sampling as an approximation to full-corpus evaluations. Retaining a third of the corpus, selected by reciprocal rank fusion over pooled retriever runs, preserves the full-corpus model ranking under the combined judgments while raising absolute Recall@1000 only by 3 to 7 points. The public leaderboard is accessible under: https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard\n\n## Established Connection Claim\nProvides a large\u2011scale benchmark of agent\u2011reformulated queries for RAG systems, supporting evaluation of claim verification pipelines.\n",
+      "matched_source": "approved_2609_08887v1.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The paper only presents a retrieval benchmark for agent\u2011reformulated queries and does not address claim\u2011verification pipelines, so it cannot be taken as supporting their evaluation."
+  },
+  {
+    "arxiv_id": "2612.13203v1",
+    "title": "Distributed Control Barrier Functions with Feasibility-Preserving Adaptive Allocation",
+    "authors": [
+      "Ming Li",
+      "Nicola De Carli",
+      "Dimos V. Dimarogonas"
+    ],
+    "abstract": "Distributed implementations of control barrier function (CBF)-based quadratic programs (QPs) for multi-agent systems allocate each coupling constraint among the agents involved. Every agent then enforces its own share through a local QP. Recent methods negotiate this allocation online to converge to the centralized optimum. However, they assume that every local QP is feasible for every allocation, which is not guaranteed even when the centralized QP is feasible. In this paper, we propose a feasibility-preserving distributed allocation approach to address this issue. Specifically, we quantify local feasibility through a feasibility margin computed by each agent via a local convex program, and incorporate these margins into the negotiation through a logarithmic barrier. We show that, for a frozen state, when initialized at a strictly feasible allocation, the resulting flow keeps every local QP strictly feasible and converges to within a tunable gap of the centralized optimum. Moreover, along closed-loop trajectories, the continuous-time flow preserves strict feasibility, and hence safety at all times, for every positive gain under uniform strict feasibility of the centralized QP. Finally, the effectiveness of the approach is demonstrated through a multi-robot reach-avoid task with pairwise and collective constraints.",
+    "published_date": "2026-12-08T13:53:18Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.13203v1",
+    "score": {
+      "total_score": 0.319,
+      "keyword_score": 0.045,
+      "recency_score": 0.958,
+      "matched_keywords": [
+        "multi-agent systems"
+      ],
+      "days_since_published": 1.3
+    },
+    "claim": "Proposes adaptive allocation of safety constraints via distributed CBF QPs, directly addressing multi\u2011agent coordination and error\u2011propagation concerns.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.492,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.13150v1",
+    "title": "Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization",
+    "authors": [
+      "Yicheng Tao",
+      "Jun Araki",
+      "Lukas Lange"
+    ],
+    "abstract": "Software issue localization is essential to bug repair, and coding agents are increasingly capable of performing it through iterative repository search and code inspection. Traditional code retrieval-augmented generation (RAG) must build an index for each repository and update it as code changes, which incurs substantial overhead. Instead, agentic code retrieval commonly runs grep directly on the current working tree, so searches reflect edits without index maintenance. However, grep returns unranked results that can introduce substantial irrelevant context and increase token consumption. We propose Agentic-Grep, a grep-centric retrieval framework with trajectory-aware context management and feedback-trained reranking. It generates candidates with grep, then uses the current trajectory context to prioritize matches, optionally expand evidence, and account for code already shown in earlier turns. To prioritize results that help the agent at its current step rather than relying on query-code relevance alone, we train the reranker using feedback from subsequent views, edits, tests, and patches. On LocBench, Agentic-Grep cuts estimated cost to 40.3% of plain grep's and model calls by 42.2% while achieving the highest NDCG among evaluated agents; on SWE-bench Verified, it resolves the most issues with 10% fewer tokens than plain grep. These results show that trajectory-aware ranking makes grep more effective and economical by reducing irrelevant and repeated context.",
+    "published_date": "2026-12-08T13:18:06Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.13150v1",
+    "score": {
+      "total_score": 0.319,
+      "keyword_score": 0.045,
+      "recency_score": 0.957,
+      "matched_keywords": [
+        "RAG"
+      ],
+      "days_since_published": 1.3
+    },
+    "claim": "Implements grep\u2011centric context management with feedback\u2011trained reranking for issue localization, enhancing RAG\u2011based retrieval and claim verification.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.3928,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12732v1",
+    "title": "ASGM: Agent System G\u00f6del Machine",
+    "authors": [
+      "Minxi Yan",
+      "Changzhi Liu",
+      "Yilun Liu",
+      "Mengyue Wang",
+      "Zefeng Wang",
+      "Sikuan Yan",
+      "Xiaowen Ma",
+      "Zixuan Cao",
+      "Yunpu Ma"
+    ],
+    "abstract": "Recursive self-improvement (RSI) enables agents to improve their own capabilities, yet how agents organize and collaborate in existing multi-agent systems (MAS) remains largely determined by external manual or query-specific designs. We introduce the Agent System G\u00f6del Machine (ASGM), a paradigm that makes a complete MAS the unit of open-ended self-improvement. Guided by execution feedback and experience shared across evolutionary lineages, ASGM enables a MAS to dynamically modify its role composition, coordination policies, and individual agent capabilities. Experiments across three benchmarks and three model backbones show that ASGM consistently improves upon its initial system, with performance gains of up to 65.4%. The evolved MAS autonomously discovers new specialized roles and reorganize collaboration patterns, reducing coordination and task-verification failures. Ablations confirm that allowing organizational evolutions accounts for the largest share of the gains, and some acquired improvements can further generalize across models and benchmarks. These findings highlight organizational structure as a promosing dimension for RSI, extending the scope of agentic evolution to collective intelligence.",
+    "published_date": "2026-12-08T08:31:15Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12732v1",
     "score": {
       "total_score": 0.317,
       "keyword_score": 0.045,
@@ -506,14 +444,169 @@
       ],
       "days_since_published": 1.5
     },
-    "claim": "Introduces distributed natural policy gradient methods for constrained multi\u2011agent RL, contributing to the coordination aspects of our multi\u2011agent systems theme.",
+    "claim": "Introduces the G\u00f6del Machine framework for self\u2011improving agents that restructure multi\u2011agent collaboration, linking to our theme on coordination and deterministic safety loops.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.5652,
+      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
+      "matched_source": "note_multi_agent_systems.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt never mentions the G\u00f6del Machine framework or deterministic safety loops, so the claim invents a connection that isn\u2019t present in the source text."
+  },
+  {
+    "arxiv_id": "2612.12621v1",
+    "title": "MADE: Pre-Generation Auditing of Directional Exposure in Agent Memory",
+    "authors": [
+      "Jianhao Chen",
+      "Shiqin Wang",
+      "Haoyang Chen",
+      "Jiawei Chen",
+      "Jianjie Huang",
+      "Tieyun Qian"
+    ],
+    "abstract": "Memory-augmented large language model agents place retrieved histories directly into the generation context. Existing retrieval and memory-security methods assess relevance or record eligibility, but leave the target-relative directional exposure of the exact selected memory pack uncharacterized. We introduce MADE (Memory Audit of Directional Exposure), a pre-generation auditing framework that separates relevance, declared targets, provenance, and rendering order while reporting complementary vector, scalar, and non-canceling exposure summaries. These summaries support context inspection and cost-explicit comparison of feasible memory packs before generation. Across ten Schwartz values, controlled interventions produce a 2.88-point supporting-opposing gap and an eleven-level dose-response slope of 1.83. Under matched retrieval score, source, token count, and pair constraints, aligned packs scored 0.44 points above opposed packs. Dimension-wise analyses show that response changes are concentrated in targeted dimensions while also extending to non-target dimensions. Semantic-access and frozen operating-point comparisons further increase target-expression scores, with explicit accounting for record-replacement and relevance costs. MADE also provides additional held-out ranking resolution beyond unweighted signed counts. Supporting-opposing intervals remain positive across nine generators, demonstrating broad cross-model consistency. On corpus-ID questions, selecting with the learned predictor also raises held-out response utility over a signed-fraction count. MADE therefore makes the directional state of selected memory context measurable and inspectable before response generation.",
+    "published_date": "2026-12-08T07:26:22Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12621v1",
+    "score": {
+      "total_score": 0.317,
+      "keyword_score": 0.045,
+      "recency_score": 0.949,
+      "matched_keywords": [
+        "language model agents"
+      ],
+      "days_since_published": 1.5
+    },
+    "claim": "Introduces pre\u2011generation auditing of directional memory exposure, a deterministic safety check for LLM agents handling internal memory.",
     "claim_verified": {
       "verified": false,
-      "best_match_score": 0.4813,
+      "best_match_score": 0.474,
       "supporting_excerpt": null,
       "matched_source": null
     },
     "confidence_tier": "rejected",
     "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12791v1",
+    "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disease Literature",
+    "authors": [
+      "Harshit Kumar",
+      "Saptarshi Bej"
+    ],
+    "abstract": "The Parkinson's disease (PD) literature is growing faster than any single researcher can read: PubMed indexes more than 150,000 PD publications since 2000, and close to 11,000 appeared in 2025 alone. General-purpose large language models (LLMs) can summarise this literature fluently, but they often produce claims that cannot be traced to a source. We present NeuroLens, an open web workbench that couples a domain-specific retrieval-augmented generation (RAG) pipeline with literature analytics and an evidence-linked paper reader. NeuroLens indexes open-access PD full texts from PubMed Central using section- and table-aware chunking, retrieves evidence with a hybrid of dense vectors (bge-small-en-v1.5 in Qdrant) and BM25 fused with Reciprocal Rank Fusion, and re-scores candidates with an ONNX cross-encoder before a hosted LLM writes a structured answer in which every claim carries a numbered citation. Each citation resolves to the exact source passage, and one click opens the original paper at that passage, as a PDF with the match highlighted or as structured section-by-section text. When the retrieved evidence does not support an answer, the system says so instead of generating one. A scheduled job ingests newly published PubMed/PMC records daily or weekly, and an analytics workspace charts publication trends from 2000 to 2026 for 12 PD sub-fields. On a 30-question retrieval benchmark run on the production models and index, the full hybrid pipeline ranked an expected paper first for 61 percent of answerable questions and within the top three for 87 percent (MRR 0.74), outperforming BM25-only and dense-only retrieval; comparison-style questions were the hardest. An optional guardrail declined all seven unanswerable questions before generation, at the cost of one false refusal among 23 answerable ones. NeuroLens is available at https://neurolens.duckdns.org/.",
+    "published_date": "2026-12-08T09:16:46Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12791v1",
+    "score": {
+      "total_score": 0.317,
+      "keyword_score": 0.045,
+      "recency_score": 0.952,
+      "matched_keywords": [
+        "RAG"
+      ],
+      "days_since_published": 1.4
+    },
+    "claim": "Builds a self\u2011updating RAG workbench for medical literature, focusing on retrieval accuracy and claim persistence.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.4977,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12514v1",
+    "title": "Beyond Correctness: Learning from Evolving Analyses for Multi-Agent Failure Attribution",
+    "authors": [
+      "Hongan Li",
+      "Guoqing Xia",
+      "Lipeng Ma",
+      "Bin Liang",
+      "Sihang Jiang",
+      "Yanghua Xiao",
+      "Bo Xu"
+    ],
+    "abstract": "In multi-agent systems using large language models (LLMs), errors can propagate between agents, making the responsible agent and decisive error step harder to identify. Existing approaches include direct LLM analysis and agentic investigation. Direct analysis may overlook execution context, while agentic investigation needs failure-specific knowledge to select and interpret evidence. To meet this need, experiential learning can derive guidance from past investigations. However, applying it to failure attribution poses two challenges---assessing whether attribution reasoning is sound and identifying how evidence resolves earlier responsibility questions. We propose LEAF (Learning from Evolving Analyses of Failures), which learns reusable attribution guidance from how responsibility judgments and their supporting reasoning evolve through evidence-based review. LEAF compares initial and reviewed analyses to derive experience even when attribution is unchanged. It checks this experience against source cases before generalizing it for new investigations. With two LLMs on TraceElephant and Who&When, LEAF achieves the highest exact step-level and joint attribution accuracy among compared methods, exceeding the experience-learning baseline by 1.54-7.27 pp on both metrics. In an ablation, LEAF achieves higher joint accuracy by comparing analyses than by learning from reviewed analyses alone.",
+    "published_date": "2026-12-08T05:41:07Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12514v1",
+    "score": {
+      "total_score": 0.316,
+      "keyword_score": 0.045,
+      "recency_score": 0.947,
+      "matched_keywords": [
+        "multi-agent systems"
+      ],
+      "days_since_published": 1.6
+    },
+    "claim": "Studies failure attribution in LLM\u2011driven multi\u2011agent pipelines, targeting error propagation and responsibility tracing.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.6496,
+      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
+      "matched_source": "note_multi_agent_systems.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt merely poses error propagation as an open question and never shows any study of failure attribution or responsibility tracing, so it doesn\u2019t substantiate the claim."
+  },
+  {
+    "arxiv_id": "2612.12419v1",
+    "title": "A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection",
+    "authors": [
+      "Tuo Li",
+      "Shi-Min Hu"
+    ],
+    "abstract": "Detecting bugs in the Linux kernel remains challenging. Traditional static analysis scales to the entire kernel but often produces false positives because it cannot capture kernel-specific semantic information. LLM-based agents can reason about such information, but applying them to the Linux kernel is expensive and may require processing substantial irrelevant context.\n  We present KernelSleuth, a typestate-guided agent with multi-dimensional kernel knowledge for cost-effective Linux bug detection. It collects information from source code, comments, documentation, and build information to construct multi-dimensional kernel knowledge. It then performs alias-aware typestate analysis to identify potential bugs and narrow the verification space. Finally, an agent uses the constructed knowledge to verify reports and eliminate false positives. By focusing verification on potential bug reports and providing precise evidence, KernelSleuth reduces the amount of information that must be analyzed.\n  We evaluate KernelSleuth, powered by DeepSeek-V4.1-Flash, on Linux 6.16 for null-pointer dereferences, use-before-initialization, and use-after-free bugs. It identifies 109 potential issues, 80 of which are confirmed as real bugs, yielding a 26.6% false-positive rate. Of the 80 bugs, 54 were fixed in subsequent Linux versions, while 26 were previously unknown. We reported all previously unknown bugs to developers, and 22 have been confirmed. Notably, 8 bugs have received CVE identifiers. Analyzing the entire Linux kernel incurs approximately $32 in API costs. These results demonstrate that KernelSleuth enables practical, cost-effective LLM-assisted bug detection at the scale of a production operating system kernel.",
+    "published_date": "2026-12-08T03:47:36Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12419v1",
+    "score": {
+      "total_score": 0.315,
+      "keyword_score": 0.045,
+      "recency_score": 0.944,
+      "matched_keywords": [
+        "LLM-based agents"
+      ],
+      "days_since_published": 1.7
+    },
+    "claim": "Applies typestate\u2011guided reasoning for kernel bug detection, illustrating tool\u2011interface contract verification within LLM agents.",
+    "claim_verified": {
+      "verified": false,
+      "best_match_score": 0.4963,
+      "supporting_excerpt": null,
+      "matched_source": null
+    },
+    "confidence_tier": "rejected",
+    "skeptic_objection": null
+  },
+  {
+    "arxiv_id": "2612.12369v1",
+    "title": "Team Navigator: An LLM-powered Facilitator for Group Deliberation in Multidisciplinary Team Meetings",
+    "authors": [
+      "Yueqing Xuan",
+      "Kacper Sokol",
+      "Danula Hettiachchi"
+    ],
+    "abstract": "Group decision-making plays an important role in many complex and high-stakes settings such as clinical care, where treatments are commonly planned through multidisciplinary team meetings. However, group discussions are often undermined by social and time pressure as well as inadequate preparation, which may impair the expression of different perspectives and curtail analytical thinking. In this context, the growing capabilities of large language models provide opportunities to improve team decision-making and consensus-seeking. We therefore propose Team Navigator -- an LLM-powered facilitator that supports critical deliberation in group meetings while preserving the agency of individuals. Our tool consists of two components: a pre-meeting case brief that identifies items in need of attention; and an in-meeting facilitator that organises courses of action proposed by the team members, contextualises them with supporting and opposing arguments and highlights overlooked evidence to encourage analytical thinking. We present an initial prototype of Team Navigator and demonstrate its functionality by simulating multidisciplinary team discussions with LLM-based agents. Our work explores a human-centred approach to integrating large language models into team decision-making, focusing on how to complement and enhance, rather than automate, human reasoning.",
+    "published_date": "2026-12-08T02:59:34Z",
+    "pdf_url": "https://arxiv.org/pdf/2612.12369v1",
+    "score": {
+      "total_score": 0.315,
+      "keyword_score": 0.045,
+      "recency_score": 0.943,
+      "matched_keywords": [
+        "LLM-based agents"
+      ],
+      "days_since_published": 1.7
+    },
+    "claim": "Develops an LLM\u2011powered facilitator to improve group deliberation, addressing multi\u2011agent coordination and pipeline orchestration.",
+    "claim_verified": {
+      "verified": true,
+      "best_match_score": 0.6512,
+      "supporting_excerpt": "Multi-agent systems research explores how multiple LLM-driven agents coordinate to solve tasks no single agent handles well alone. Patterns worth tracking: hierarchical orchestration where a manager agent delegates to specialists, peer-to-peer negotiation, and shared-memory coordination. Open question: how do you stop one agent's error from silently propagating through the others?",
+      "matched_source": "note_multi_agent_systems.md"
+    },
+    "confidence_tier": "verified_flagged",
+    "skeptic_objection": "The excerpt discusses coordination patterns for LLM agents but never mentions a facilitator for group deliberation, so the claim stretches the source beyond its content."
   }
 ]
