@@ -15,18 +15,72 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 13
+    env:
+      CHECK_URL: https://marginalia-dashboard.onrender.com/
     steps:
+      - name: Allow Render's loading page to finish in Chrome
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          if ! npm install --ignore-scripts --no-audit --no-fund --fetch-retries=1 playwright-core@1.66.1; then
+            echo "Browser dependency unavailable. Checking the endpoint directly."
+            exit 0
+          fi
+          node <<'JS'
+          const { chromium } = require('playwright-core');
+          const { setTimeout: sleep } = require('node:timers/promises');
+
+          async function visit() {
+            const browser = await chromium.launch({ channel: 'chrome', headless: true });
+            try {
+              const page = await browser.newPage();
+              const start = Date.now();
+              const response = await page.goto(process.env.CHECK_URL, {
+                waitUntil: 'domcontentloaded', timeout: 90000
+              });
+              console.log('Initial navigation HTTP', response.status());
+              const headers = response.headers();
+              if (headers['retry-after']) {
+                const value = headers['retry-after'];
+                const ms = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+                if (ms > 180000) {
+                  process.exitCode = 1;
+                  console.error('Server asked to defer beyond the test window');
+                  return;
+                }
+                if (ms > 0) await sleep(ms);
+              } else if (response.status() === 429) {
+                await sleep(30000);
+              }
+              // Render can show a loading document and then navigate to the real app.
+              // Let that navigation finish before the independent HTTP assertion.
+              while (Date.now() - start < 150000) {
+                const title = await page.title().catch(() => 'Application loading');
+                if (!/application loading|loading.*render/i.test(title)) break;
+                await sleep(3000);
+              }
+              console.log('Browser visit finished after', Math.round((Date.now() - start) / 1000), 'seconds');
+            } finally {
+              await browser.close();
+            }
+          }
+
+          visit().catch(error => {
+            console.warn('Browser visit incomplete:', error.name, '— verifying the endpoint directly');
+          });
+          JS
       - name: Validate the live app and retry temporary startup failures
         shell: python
         run: |
           from email.utils import parsedate_to_datetime
           from http.client import HTTPException
+          import os
           import time
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
 
-          url = "https://marginalia-dashboard.onrender.com/"
+          url = os.environ["CHECK_URL"]
           request = Request(url, headers={"Cache-Control": "no-cache"})
 
 
