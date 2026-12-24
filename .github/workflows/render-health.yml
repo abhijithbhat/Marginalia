@@ -1,0 +1,75 @@
+name: Check Marginalia deployment on Render
+
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC, shortly before the first scheduled check in India.
+    - cron: '24 6 * 12 *'
+    - cron: '24 5 * 1-11 *'
+
+permissions: {}
+concurrency:
+  group: deployed-app-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate the live app and retry temporary startup failures
+        shell: python
+        run: |
+          from email.utils import parsedate_to_datetime
+          from http.client import HTTPException
+          import time
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          url = "https://marginalia-dashboard.onrender.com/"
+          request = Request(url, headers={"Cache-Control": "no-cache"})
+
+
+          def healthy(body):
+              return "<title>Marginalia — Research Digest Review</title>" in body
+
+
+          def retry_delay(value):
+              if not value:
+                  return 0
+              try:
+                  return max(0, int(value))
+              except ValueError:
+                  try:
+                      return max(0, parsedate_to_datetime(value).timestamp() - time.time())
+                  except (TypeError, ValueError, OverflowError):
+                      return 0
+
+
+          # Only accept the app's actual response. Render may return a loading page.
+          deadline = time.monotonic() + 510
+          for attempt in range(1, 6):
+              delay = min(30 * 2 ** (attempt - 1), 120)
+              start = time.monotonic()
+              try:
+                  with urlopen(request, timeout=90) as response:
+                      if (response.status == 200 and response.geturl() == url
+                              and healthy(response.read(65536).decode("utf-8", "replace"))):
+                          print(f"HTTP 200, app verified on attempt {attempt} in {time.monotonic() - start:.1f}s")
+                          break
+                      reason = f"HTTP {response.status}, expected app response missing"
+              except HTTPError as error:
+                  with error:
+                      if error.code not in (408, 425, 429) and error.code < 500:
+                          raise SystemExit(f"Unexpected HTTP {error.code}")
+                      delay = max(delay, retry_delay(error.headers.get("Retry-After")))
+                      routing = error.headers.get("X-Render-Routing", "unknown")
+                      reason = f"HTTP {error.code}, routing {routing}"
+              except (OSError, HTTPException) as error:
+                  reason = type(error).__name__
+
+              print(f"Attempt {attempt}: {reason}", flush=True)
+              if attempt == 5 or time.monotonic() + delay + 90 > deadline:
+                  raise SystemExit("Deployment health check failed within the retry budget")
+              print(f"Retrying in {delay:.0f}s", flush=True)
+              time.sleep(delay)
